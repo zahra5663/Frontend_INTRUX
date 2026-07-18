@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep violet-black base instead of plain charcoal — this is what
+     makes the whole thing read as premium instead of "just dark mode". */
+  --color-void: #0d0a1a;
+  --color-surface: #171029;
+  --color-surface-raised: #201735;
+  --color-hairline: #362a52;
+
+  /* Signature gradient accent — violet to magenta. Used for the one or
+     two things per screen that should feel expensive: the brand mark,
+     primary numbers, primary buttons. */
+  --color-accent-1: #8b5cf6;
+  --color-accent-2: #ec4899;
+  --color-watch: #8b5cf6;
+  --color-watch-dim: #6d3fd1;
+
+  /* Status vocabulary stays semantically distinct from the brand accent
+     on purpose — an alert should never be confused with "on brand". */
+  --color-status-online: #34d399;
+  --color-status-offline: #6b6280;
+  --color-status-candidate: #fbbf24;
+  --color-status-confirmed: #f43f5e;
+  --color-status-idle: #6b6280;
+
+  --color-ink: #f3f0fa;
+  --color-ink-dim: #a99fc2;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+}
+
+html,
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Ambient premium backdrop — soft blurred gradient blobs, the same visual
+   trick as the purple reference site, just far more subtle since this is
+   a dashboard someone stares at, not a landing page someone scrolls past. */
+body {
+  position: relative;
+  background:
+    radial-gradient(600px 420px at 8% -8%, color-mix(in srgb, var(--color-accent-1) 20%, transparent), transparent 70%),
+    radial-gradient(500px 380px at 100% 10%, color-mix(in srgb, var(--color-accent-2) 14%, transparent), transparent 70%),
+    var(--color-void);
+  background-attachment: fixed;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--color-accent-1), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-ring {
+  position: relative;
+}
+.gradient-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-accent-1), transparent 40%, transparent 60%, var(--color-accent-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+* {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+
+@keyframes sonar {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent-1) 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--color-accent-1) 0%, transparent);
+  }
+}
+.sonar-ping {
+  animation: sonar 2.4s ease-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: fade-in-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes bracket-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.bracket-in {
+  animation: bracket-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sonar-ping,
+  .fade-in-up,
+  .bracket-in {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
